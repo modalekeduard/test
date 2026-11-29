@@ -1,0 +1,33 @@
+# Local Weather
+
+A lightweight web app showing the weather forecast for your current location:
+
+- **Now** – temperature, feels-like, humidity, wind & gusts, chance of rain/snow, sunshine, sunrise/sunset, UV.
+- **Hourly** – next 24 hours (or any selected day): temperature chart, chance of rain and snow,
+  wind speed & direction, humidity and minutes of sunshine per hour.
+- **14-day outlook** – daily high/low, chance of rain or snow (with amounts), sunshine hours,
+  max wind and average humidity. Tap a day to see its hourly forecast.
+
+Location comes from the browser's geolocation; if you deny it, search for a city instead.
+Toggle °C/°F with the units button (your choice and last city are remembered).
+
+## Run
+
+No build step and no API key. Serve the folder over HTTP (geolocation needs `https` or `localhost`):
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+It also works on any static host (GitHub Pages, Netlify, …).
+
+## Data
+
+- Forecast: [Open-Meteo](https://open-meteo.com/) (free, CC BY 4.0).
+- City search: Open-Meteo geocoding API.
+- Place name for GPS coordinates: BigDataCloud free client-side reverse geocoding.
+
+Open-Meteo provides one precipitation probability; the app splits it into
+**chance of rain** and **chance of snow** using the forecast rain/snowfall amounts,
+falling back to the weather code and temperature when no amount is forecast.

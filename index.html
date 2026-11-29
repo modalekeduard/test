@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Local Weather</title>
+  <meta name="description" content="Hourly, daily and 14-day weather forecast for your current location." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛅</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="place">
+      <h1 id="place-name">Locating…</h1>
+      <p id="place-meta" class="muted"></p>
+    </div>
+    <div class="actions">
+      <button id="btn-locate" class="btn" title="Use my current location" aria-label="Use my current location">📍</button>
+      <button id="btn-units" class="btn" title="Switch units" aria-label="Switch units">°C</button>
+      <button id="btn-refresh" class="btn" title="Refresh" aria-label="Refresh">⟳</button>
+    </div>
+  </header>
+
+  <form id="search-form" class="search" autocomplete="off">
+    <input id="search-input" type="search" placeholder="Search a city instead…" aria-label="Search a city" />
+    <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+  </form>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <main id="content" hidden>
+    <!-- Current conditions -->
+    <section class="card now" aria-labelledby="now-title">
+      <h2 id="now-title" class="sr-only">Current conditions</h2>
+      <div class="now-main">
+        <div class="now-icon" id="now-icon"></div>
+        <div>
+          <div class="now-temp" id="now-temp"></div>
+          <div class="now-desc" id="now-desc"></div>
+          <div class="muted" id="now-feels"></div>
+        </div>
+      </div>
+      <div class="stats" id="now-stats"></div>
+    </section>
+
+    <!-- Selected day + hourly -->
+    <section class="card" aria-labelledby="hourly-title">
+      <div class="section-head">
+        <h2 id="hourly-title">Hourly forecast</h2>
+        <span class="muted" id="hourly-sub"></span>
+      </div>
+      <div class="stats compact" id="day-stats"></div>
+      <div class="chart-wrap">
+        <svg id="hourly-chart" class="chart" role="img" aria-label="Hourly temperature and chance of precipitation"></svg>
+      </div>
+      <div class="hourly-scroll" id="hourly-list" tabindex="0" aria-label="Hourly details"></div>
+      <p class="legend muted">
+        <span><i class="sw sw-temp"></i>Temperature</span>
+        <span><i class="sw sw-rain"></i>Chance of rain</span>
+        <span><i class="sw sw-snow"></i>Chance of snow</span>
+        <span><i class="sw sw-sun"></i>Sunshine</span>
+      </p>
+    </section>
+
+    <!-- 14-day outlook -->
+    <section class="card" aria-labelledby="daily-title">
+      <div class="section-head">
+        <h2 id="daily-title">14-day outlook</h2>
+        <span class="muted">Tap a day for its hourly forecast</span>
+      </div>
+      <div class="daily-head muted" aria-hidden="true">
+        <span>Day</span><span></span><span>Rain / Snow</span><span>Sun</span><span>Wind</span><span>Hum.</span><span class="range-head">Low – High</span>
+      </div>
+      <ol class="daily" id="daily-list"></ol>
+    </section>
+  </main>
+
+  <footer class="foot muted">
+    Forecast data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).
+    Rain/snow split is estimated from forecast rain, snowfall and temperature.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
