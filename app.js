@@ -62,7 +62,7 @@
   const $ = (id) => document.getElementById(id);
   const els = {
     placeName: $('place-name'), placeMeta: $('place-meta'), status: $('status'), content: $('content'),
-    btnLocate: $('btn-locate'), btnUnits: $('btn-units'), btnRefresh: $('btn-refresh'),
+    btnLocate: $('btn-locate'), btnRefresh: $('btn-refresh'),
     form: $('search-form'), input: $('search-input'), results: $('search-results'),
     nowIcon: $('now-icon'), nowTemp: $('now-temp'), nowDesc: $('now-desc'), nowFeels: $('now-feels'), nowStats: $('now-stats'),
     hourlySub: $('hourly-sub'), dayStats: $('day-stats'), chart: $('hourly-chart'), hourlyList: $('hourly-list'),
@@ -76,7 +76,7 @@
   };
 
   const state = {
-    imperial: store.get('imperial') ?? /^en-(US|LR|MM)$/i.test(navigator.language || ''),
+    imperial: false, // metric units: °C, km/h, mm, cm
     location: null, // { lat, lon, name, detail }
     data: null,     // processed forecast
     selectedDay: 0,
@@ -253,7 +253,6 @@
   function render() {
     const data = state.data;
     if (!data) return;
-    els.btnUnits.textContent = state.imperial ? '°F' : '°C';
     els.content.hidden = false;
     renderPlace();
     renderCurrent();
@@ -531,11 +530,6 @@
   // ---------- events ----------
   els.btnLocate.addEventListener('click', locate);
   els.btnRefresh.addEventListener('click', () => state.location && showLocation(state.location));
-  els.btnUnits.addEventListener('click', () => {
-    state.imperial = !state.imperial;
-    store.set('imperial', state.imperial);
-    render();
-  });
   els.input.addEventListener('input', () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => search(els.input.value), 250);
@@ -581,7 +575,6 @@
   });
 
   // ---------- start ----------
-  els.btnUnits.textContent = state.imperial ? '°F' : '°C';
   const saved = store.get('location');
   if (saved && !saved.gps) {
     // A city the user picked: show it right away; the 📍 button switches back to GPS.

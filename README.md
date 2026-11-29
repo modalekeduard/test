@@ -9,7 +9,7 @@ A lightweight web app showing the weather forecast for your current location:
   max wind and average humidity. Tap a day to see its hourly forecast.
 
 Location comes from the browser's geolocation; if you deny it, search for a city instead.
-Toggle °C/°F with the units button (your choice and last city are remembered).
+All values are metric: °C, km/h, mm of rain and cm of snow. Your last searched city is remembered.
 
 ## Run
 
